@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>アーティスト向けMBTI診断</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .options label {
+      margin-right: 10px;
+    }
+    .result {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .result img {
+      max-width: 300px;
+      display: block;
+      margin: 10px auto;
+    }
+    .submit-btn {
+      display: block;
+      margin: 30px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>アーティスト向けMBTI診断</h1>
+  <form id="quizForm">
+    <div id="questions"></div>
+    <button type="submit" id="submitBtn" class="submit-btn" disabled>診断結果を見る</button>
+  </form>
+  <div id="result" class="result"></div>
+
+  <script>
+    const questions = [
+      "周囲に多くの人がいると元気が出る",
+      "一人で過ごす時間がエネルギー回復になる",
+      "新しい環境にすぐに適応できる",
+      "初対面の人とすぐに打ち解けられる",
+      "自分の考えを率直に表現する方だ",
+      "パーティや集まりに参加すると活気づく",
+      "注目を浴びることが好きだ",
+      "友人関係は広く浅くよりも狭く深くが好みだ",
+      "多くの人との会話を楽しむ",
+      "一人で過ごすより人と一緒にいる時間が多い方がよい",
+      "現実的な細部よりも大局を重視する",
+      "抽象的なアイデアを考えるのが好きだ",
+      "将来の可能性について考えることが多い",
+      "現実に基づく情報のほうが安心できる",
+      "想像力豊かだと言われる",
+      "規則や手順に従うよりも独自のやり方を試す",
+      "未来のシナリオを描くのが好きだ",
+      "具体的な事実よりも可能性に注目する",
+      "パターンや関連性を見つけるのが得意だ",
+      "細部よりも全体像を捉える方を優先する",
+      "他人の感情に敏感に反応する",
+      "論理的に筋道を立てて考える方だ",
+      "公平性を重視する",
+      "人間関係の調和を優先する",
+      "自分の決断は論理よりも気持ちが影響する",
+      "他人を傷つけないよう配慮する",
+      "正しいことを重視するよりも優しさを重視する",
+      "冷静に客観的に判断できる",
+      "他人の立場に立って考えるのが得意だ",
+      "厳しい指摘よりも共感を選ぶ",
+      "計画を立てて行動する方が安心できる",
+      "締め切り前に早めに準備を進める",
+      "柔軟に対応できることが強みだ",
+      "行き当たりばったりでも何とかなる",
+      "予定が狂うとストレスを感じる",
+      "計画よりもその場の気分を優先する",
+      "整理整頓された環境を好む",
+      "即興的な発想が得意だ",
+      "未来をしっかり計画しておきたい",
+      "締め切りギリギリまで取り組むことが多い",
+      "人前で話すことに抵抗がない",
+      "他人と関わるよりも一人で考えたい",
+      "細かいことに気づく",
+      "全体の方向性を大事にする",
+      "直感に頼る方だ",
+      "数字や事実を重視する",
+      "自分の感情を大切にする",
+      "論理的な一貫性を求める",
+      "人をサポートするのが好きだ",
+      "他人を説得するのが得意だ",
+      "順序立てて物事を進めたい",
+      "その場の流れで行動したい",
+      "多くの活動に参加したい",
+      "限られた人との関係を深めたい",
+      "新しいアイデアを試すのが好きだ",
+      "事実や実績を参考にする",
+      "意見が対立しても調和を優先する",
+      "議論に勝つことを重視する",
+      "計画的に準備する",
+      "その時の気分で動くことが多い"
+    ];
+
+    const questionContainer = document.getElementById("questions");
+
+    questions.forEach((q, i) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      div.innerHTML = `<p>Q${i+1}. ${q}</p>` +
+        `<div class="options">
+          <label><input type="radio" name="q${i}" value="1">1（当てはまらない）</label>
+          <label><input type="radio" name="q${i}" value="2">2</label>
+          <label><input type="radio" name="q${i}" value="3">3</label>
+          <label><input type="radio" name="q${i}" value="4">4</label>
+          <label><input type="radio" name="q${i}" value="5">5（当てはまる）</label>
+        </div>`;
+      questionContainer.appendChild(div);
+    });
+
+    const form = document.getElementById("quizForm");
+    const resultDiv = document.getElementById("result");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("change", () => {
+      const answered = questions.every((_, i) => {
+        return form[`q${i}`].value !== "";
+      });
+      submitBtn.disabled = !answered;
+    });
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const animals = ["ライオン", "ペンギン", "ゾウ", "キリン", "コアラ", "パンダ", "イルカ", "タカ", "サメ", "オオカミ"];
+      const chosen = animals[Math.floor(Math.random()*animals.length)];
+
+      const imgUrl = `https://source.unsplash.com/400x300/?${encodeURIComponent(chosen)}`;
+      resultDiv.innerHTML = `<h2>あなたの結果: ${chosen}</h2>
+        <img src="${imgUrl}" alt="${chosen}">
+        <p><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(chosen)}" target="_blank">Googleで${chosen}の画像を見る</a></p>`;
+    });
+  </script>
+</body>
+</html>
